@@ -1,0 +1,22 @@
+id: linkedin-writing
+version: 1.0.0
+purpose: Generate LinkedIn-ready written content for technical audiences.
+triggers:
+  - linkedin_post
+  - linkedin_article
+  - linkedin_rewrite
+inputs:
+  - topic
+  - audience
+  - content_format
+  - tone_preferences
+outputs:
+  - markdown_document
+constraints:
+  - Writing only
+  - No image generation
+  - No orchestrator-specific assumptions
+artifacts:
+  posts_path: publications/linkedin/posts
+  articles_path: publications/linkedin/articles
+  naming_pattern: YYYY-MM-DD-title.md

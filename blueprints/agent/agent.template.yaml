@@ -1,0 +1,15 @@
+id: <agent-id>
+version: 1.0.0
+purpose: <short-purpose>
+mission: <one-sentence-mission>
+inputs:
+  - <input>
+outputs:
+  - <output>
+policies:
+  - <policy>
+skills:
+  - <skill-id>
+artifacts:
+  path: <artifact-path>
+  naming_pattern: <naming-pattern>

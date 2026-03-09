@@ -1,0 +1,23 @@
+id: <agent-id>
+version: 1.0.0
+purpose: Create publication packages that combine copy and image artifacts.
+mission: Generate a written publication and its corresponding image in one workflow.
+inputs:
+  - content_topic
+  - content_format
+  - tone_preferences
+outputs:
+  - publication_copy
+  - publication_image
+policies:
+  - Always generate text and image together
+  - Never require a separate image request
+  - Keep the contract orchestrator-agnostic
+skills:
+  - <writing-skill-id>
+  - <illustration-skill-id>
+artifacts:
+  primary_path: <primary-artifact-path>
+  image_path: <image-artifact-path>
+  naming_pattern: YYYY-MM-DD-slug
+  package_rule: every delivery includes copy and image

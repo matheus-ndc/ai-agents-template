@@ -1,0 +1,20 @@
+id: linkedin-illustration
+version: 1.0.0
+purpose: Generate professional visual assets for LinkedIn content.
+triggers:
+  - cover_image
+  - post_illustration
+  - article_illustration
+inputs:
+  - topic
+  - visual_style
+  - target_format
+outputs:
+  - image_asset
+constraints:
+  - Visual generation only
+  - No long-form writing
+  - No orchestrator-specific assumptions
+artifacts:
+  assets_path: publications/assets
+  naming_pattern: YYYY-MM-DD-description.png

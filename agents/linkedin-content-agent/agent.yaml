@@ -1,0 +1,26 @@
+id: linkedin-content-agent
+version: 1.0.0
+purpose: Create LinkedIn publication packages that always include both text and image artifacts.
+mission: Generate posts or articles together with their matching visual assets in a single workflow.
+inputs:
+  - content_topic
+  - content_format
+  - tone_preferences
+outputs:
+  - publication_copy
+  - publication_image
+policies:
+  - Use skill composition instead of duplicating skill logic.
+  - Keep the contract independent from model vendors and orchestrators.
+  - Store artifacts using deterministic folder and naming conventions.
+  - Always generate text and image together for every publication request.
+  - Do not require a separate image-generation request from the user.
+skills:
+  - linkedin-writing
+  - linkedin-illustration
+artifacts:
+  posts_path: publications/linkedin/posts
+  articles_path: publications/linkedin/articles
+  assets_path: publications/assets
+  naming_pattern: YYYY-MM-DD-slug
+  package_rule: every publication includes a markdown artifact and a related image artifact

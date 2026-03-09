@@ -1,0 +1,14 @@
+id: <skill-id>
+version: 1.0.0
+purpose: <short-purpose>
+triggers:
+  - <trigger>
+inputs:
+  - <input>
+outputs:
+  - <output>
+constraints:
+  - <constraint>
+artifacts:
+  path: <artifact-path>
+  naming_pattern: <naming-pattern>
