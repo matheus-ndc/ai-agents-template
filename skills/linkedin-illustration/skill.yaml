@@ -15,6 +15,34 @@ constraints:
   - Visual generation only
   - No long-form writing
   - No orchestrator-specific assumptions
+spec:
+  success_criteria:
+    - Produces an image_asset that matches target_format and requested visual_style.
+    - Visual concept aligns with provided topic and intended LinkedIn context.
+    - Output artifact is ready for publication packaging without manual resizing.
+  failure_modes:
+    - error: Missing required illustration inputs.
+      response: Return validation errors listing missing fields and stop generation.
+    - error: Unsupported target_format.
+      response: Return allowed target formats and request a corrected value.
+    - error: Generated image fails quality validation.
+      response: Return failure reason and run one constrained regeneration attempt.
+  invariants:
+    - Never produce long-form written content as primary output.
+    - Never emit artifacts outside approved image formats.
+    - Never rely on orchestrator-specific tool calls in the contract.
+  handoff_contract:
+    next: publication-package
+    inputs:
+      - topic
+      - target_format
+      - image_asset
+    outputs:
+      - publication_image
+  quality_gates:
+    - Check image_asset exists and is non-empty.
+    - Check dimensions and format match target_format requirements.
+    - Check visual style alignment with requested style tokens.
 artifacts:
   assets_path: publications/assets
   naming_pattern: YYYY-MM-DD-description.png

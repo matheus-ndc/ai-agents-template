@@ -9,6 +9,22 @@ outputs:
   - <output>
 constraints:
   - <constraint>
+spec:
+  success_criteria:
+    - <objective-and-testable-success-criterion>
+  failure_modes:
+    - error: <expected-error>
+      response: <default-response>
+  invariants:
+    - <rule-that-must-never-be-violated>
+  handoff_contract:
+    next: <next-skill-or-subagent-id>
+    inputs:
+      - <input-passed-forward>
+    outputs:
+      - <output-expected-from-next-step>
+  quality_gates:
+    - <check-to-run-before-finalizing>
 artifacts:
   path: <artifact-path>
   naming_pattern: <naming-pattern>
