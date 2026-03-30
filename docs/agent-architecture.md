@@ -109,3 +109,74 @@ The composition model is:
 4. Keep agent-specific prioritization inside the agent contract.
 
 This reduces duplication and makes new agents easier to generate from existing capabilities.
+
+## Spec blocks
+
+`spec` is a required manifest block for both agents and skills. It makes execution behavior explicit, testable, and safe across runtimes.
+
+Each `spec` must include:
+
+- `success_criteria`: Objective and testable completion conditions.
+- `failure_modes`: Expected errors and the default response for each error.
+- `invariants`: Rules that must never be violated.
+- `handoff_contract`: Inputs and outputs exchanged with the next skill or subagent.
+- `quality_gates`: Checks that must pass before finalization.
+
+Minimal agent example:
+
+```yaml
+id: example-agent
+version: 1.0.0
+purpose: Example
+mission: Deliver a complete package
+inputs: [topic]
+outputs: [package]
+policies: [compose skills]
+skills: [example-skill]
+spec:
+  success_criteria:
+    - Package includes all required artifacts.
+  failure_modes:
+    - error: Missing required input.
+      response: Return validation error and stop.
+  invariants:
+    - Never finalize without required artifacts.
+  handoff_contract:
+    next: example-skill
+    inputs: [topic]
+    outputs: [draft]
+  quality_gates:
+    - Validate artifacts exist and are non-empty.
+artifacts:
+  path: publications/example
+  naming_pattern: YYYY-MM-DD-slug
+```
+
+Minimal skill example:
+
+```yaml
+id: example-skill
+version: 1.0.0
+purpose: Example capability
+triggers: [example_trigger]
+inputs: [topic]
+outputs: [draft]
+constraints: [single responsibility]
+spec:
+  success_criteria:
+    - Produces a draft aligned to the topic.
+  failure_modes:
+    - error: Input is invalid.
+      response: Return validation details.
+  invariants:
+    - Never emit unsupported artifact formats.
+  handoff_contract:
+    next: next-skill
+    inputs: [draft]
+    outputs: [final_artifact]
+  quality_gates:
+    - Validate output schema.
+artifacts:
+  path: publications/example
+  naming_pattern: YYYY-MM-DD-artifact
+```

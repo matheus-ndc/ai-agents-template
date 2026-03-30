@@ -18,6 +18,44 @@ policies:
 skills:
   - linkedin-writing
   - linkedin-illustration
+spec:
+  success_criteria:
+    - Every run produces both publication_copy and publication_image artifacts for the same topic.
+    - Generated artifacts follow the configured folder and naming conventions for the selected content format.
+    - Publication package is internally consistent in theme, tone, and topic across text and image.
+  failure_modes:
+    - error: Unsupported content_format provided.
+      response: Return a validation message listing supported formats and request a corrected value.
+    - error: Writing skill fails to produce markdown output.
+      response: Stop the workflow, report the writing failure, and do not trigger illustration generation.
+    - error: Illustration skill fails to produce an image asset.
+      response: Return the text artifact with a blocked status and include retry guidance for image generation.
+  invariants:
+    - Never finalize a package without both a text artifact and an image artifact unless a failure mode is explicitly returned.
+    - Never bypass skill boundaries by embedding image-generation instructions in writing output.
+    - Never write artifacts outside the configured publications directories.
+  handoff_contract:
+    next: linkedin-writing
+    inputs:
+      - content_topic
+      - content_format
+      - tone_preferences
+    outputs:
+      - markdown_document
+    sequence:
+      - next: linkedin-illustration
+        inputs:
+          - content_topic
+          - content_format
+          - tone_preferences
+          - markdown_document
+        outputs:
+          - image_asset
+  quality_gates:
+    - Validate required inputs are present before invoking any skill.
+    - Confirm markdown_document exists and is non-empty before invoking illustration skill.
+    - Confirm image_asset exists and matches expected format before finalizing package.
+    - Verify final artifact paths and naming pattern compliance.
 artifacts:
   posts_path: publications/linkedin/posts
   articles_path: publications/linkedin/articles

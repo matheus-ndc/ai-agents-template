@@ -16,6 +16,35 @@ constraints:
   - Writing only
   - No image generation
   - No orchestrator-specific assumptions
+spec:
+  success_criteria:
+    - Produces a markdown_document aligned to the requested topic, audience, and tone.
+    - Output structure matches the requested content_format (post or article).
+    - Artifact can be consumed by downstream illustration skill without additional transformation.
+  failure_modes:
+    - error: Missing required writing inputs.
+      response: Return validation errors identifying missing fields and halt execution.
+    - error: Unsupported content_format requested.
+      response: Return supported writing formats and request a valid format.
+    - error: Generated draft violates constraints.
+      response: Return a constrained rewrite request and regenerate before emitting output.
+  invariants:
+    - Never generate or embed image binaries or image-generation directives as final output.
+    - Never produce non-markdown primary output artifacts.
+    - Never assume platform-specific APIs or tool names.
+  handoff_contract:
+    next: linkedin-illustration
+    inputs:
+      - topic
+      - content_format
+      - tone_preferences
+      - markdown_document
+    outputs:
+      - image_brief
+  quality_gates:
+    - Check markdown_document is non-empty and readable.
+    - Check topic and key message consistency across title and body.
+    - Check style and tone match tone_preferences.
 artifacts:
   posts_path: publications/linkedin/posts
   articles_path: publications/linkedin/articles
