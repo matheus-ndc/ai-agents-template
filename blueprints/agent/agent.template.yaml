@@ -10,6 +10,28 @@ policies:
   - <policy>
 skills:
   - <skill-id>
+subagents:
+  - id: <subagent-id>
+    role: <subagent-role>
+    responsibilities:
+      - <responsibility>
+    inputs:
+      - <input>
+    outputs:
+      - <output>
+    escalation_rules:
+      - <escalation-rule>
+orchestration:
+  execution_order:
+    - <subagent-id>
+  dependencies:
+    - subagent: <subagent-id>
+      depends_on:
+        - <upstream-subagent-id>
+  retry_rule:
+    max_attempts: <number>
+    backoff: <strategy>
+    on_failure: <escalation-action>
 artifacts:
   path: <artifact-path>
   naming_pattern: <naming-pattern>

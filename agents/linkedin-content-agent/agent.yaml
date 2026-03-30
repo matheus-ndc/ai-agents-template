@@ -18,6 +18,69 @@ policies:
 skills:
   - linkedin-writing
   - linkedin-illustration
+subagents:
+  - id: content-writer-subagent
+    role: Generate LinkedIn-native publication copy from topic and tone inputs.
+    responsibilities:
+      - Produce post or article draft aligned with requested format.
+      - Provide visual brief with scene, style, and composition cues for illustration.
+    inputs:
+      - content_topic
+      - content_format
+      - tone_preferences
+    outputs:
+      - publication_copy
+      - visual_brief
+    escalation_rules:
+      - Retry once if draft misses format, tone, or objective constraints.
+      - Escalate to quality-review-subagent when ambiguity remains after retry.
+  - id: image-artist-subagent
+    role: Create publication image artifacts from approved visual brief.
+    responsibilities:
+      - Produce image artifact for the generated post or article.
+      - Ensure style and message alignment with publication_copy and visual_brief.
+    inputs:
+      - visual_brief
+      - publication_copy
+    outputs:
+      - publication_image
+    escalation_rules:
+      - Retry once if output is inconsistent with visual_brief or copy intent.
+      - Escalate to quality-review-subagent if policy or quality checks fail twice.
+  - id: quality-review-subagent
+    role: Validate cross-artifact quality and enforce publication policies.
+    responsibilities:
+      - Review copy and image consistency before publication packaging.
+      - Approve package or return actionable corrections to upstream subagents.
+    inputs:
+      - publication_copy
+      - publication_image
+    outputs:
+      - quality_report
+      - publication_package
+    escalation_rules:
+      - Request targeted rework from content-writer-subagent for copy issues.
+      - Request targeted rework from image-artist-subagent for visual issues.
+      - Escalate for human review if two review cycles fail.
+orchestration:
+  execution_order:
+    - content-writer-subagent
+    - image-artist-subagent
+    - quality-review-subagent
+  dependencies:
+    - subagent: content-writer-subagent
+      depends_on: []
+    - subagent: image-artist-subagent
+      depends_on:
+        - content-writer-subagent
+    - subagent: quality-review-subagent
+      depends_on:
+        - content-writer-subagent
+        - image-artist-subagent
+  retry_rule:
+    max_attempts: 2
+    backoff: exponential-30s
+    on_failure: escalate-to-human-review
 artifacts:
   posts_path: publications/linkedin/posts
   articles_path: publications/linkedin/articles

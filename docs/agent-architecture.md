@@ -86,6 +86,8 @@ Recommended fields for `agent.yaml`:
 - `outputs`
 - `policies`
 - `skills`
+- `subagents`
+- `orchestration`
 - `artifacts`
 
 Recommended fields for `skill.yaml`:
@@ -109,3 +111,29 @@ The composition model is:
 4. Keep agent-specific prioritization inside the agent contract.
 
 This reduces duplication and makes new agents easier to generate from existing capabilities.
+
+## Subagent Composition
+
+For agents that require explicit multi-step delivery pipelines, define subagents inside
+the agent manifest instead of embedding orchestration details in free text only.
+
+Recommended manifest extension for `agent.yaml`:
+
+- `subagents[]`
+  - `id`: Stable subagent identifier.
+  - `role`: Short description of the capability owned by the subagent.
+  - `responsibilities`: Concrete duties executed by the subagent.
+  - `inputs`: Contracted inputs consumed by the subagent.
+  - `outputs`: Contracted outputs produced by the subagent.
+  - `escalation_rules`: Conditions that require retry, handoff, or human intervention.
+- `orchestration`
+  - `execution_order`: Ordered sequence of subagents.
+  - `dependencies`: Upstream requirements for each subagent.
+  - `retry_rule`: Standard retry policy used when a handoff fails validation.
+
+Design guidance:
+
+1. Keep each subagent focused on one stage of the workflow.
+2. Prefer deterministic handoffs with named output artifacts.
+3. Place review or validation subagents before final artifact publication.
+4. Define explicit escalation rules to avoid ambiguous failure handling.
